@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph Browser["Client Browser Runtime (Desktop & Mobile)"]
+        HTML["index.html\n(Semantic Landmarks, ARIA, CSP Meta)"]
+        CSS["css/styles.css\n(Responsive Grid, Dark/Light CSS Tokens)"]
+        MAIN["js/main.js\n(Theme Toggle, Mobile Nav, Contact Validator)"]
+        I18N["js/i18n.js\n(KK / RU / EN Translation Dictionaries)"]
+        DATA["js/data.js\n(Coursework, Labs & Projects Metadata)"]
+        CLI["js/cli.js\n(Command Parser, History, Safe Text Nodes)"]
+        MODAL["js/modal.js\n(Accessible Dialog, Focus Trap, Esc Handler)"]
+        LS[("Browser localStorage\n(lang & theme only)")]
+
+        HTML --> CSS
+        HTML --> MAIN
+        MAIN --> I18N
+        MAIN --> DATA
+        MAIN --> CLI
+        MAIN --> MODAL
+        CLI --> I18N
+        MODAL --> DATA
+        MODAL --> I18N
+        MAIN <--> LS
+    end
+
+    Host["InfinityFree HTTPS Static Host\n(https://nuranevertaken.freedev.app/htdocs)"]
+    Host -- "Serves static UTF-8 assets over TLS" --> Browser

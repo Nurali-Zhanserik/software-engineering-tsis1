@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Visitor
+    participant UI as index.html (DOM)
+    participant Main as js/main.js
+    participant I18n as js/i18n.js
+    participant CLI as js/cli.js
+    participant Storage as localStorage
+
+    Visitor->>UI: Click language button ("ҚАЗ" / "РУС" / "ENG")
+    UI->>Main: dispatch click(lang="kk")
+    Main->>I18n: getDictionary("kk")
+    I18n-->>Main: localized strings (UTF-8)
+    Main->>UI: update [data-i18n] nodes via textContent & set <html lang="kk">
+    Main->>Storage: setItem("preferred_lang", "kk")
+    UI-->>Visitor: Render updated Kazakh interface without reload
+
+    Visitor->>UI: Enter CLI command (e.g., "skills" or "<script>")
+    UI->>CLI: executeCommand(rawInput, currentLang)
+    CLI->>I18n: lookupCommandResponse(normalizedCmd, currentLang)
+    I18n-->>CLI: localized plain-text response
+    CLI->>UI: append <div class="cli-line"> via document.createTextNode()
+    UI-->>Visitor: Display inert output (zero innerHTML execution)

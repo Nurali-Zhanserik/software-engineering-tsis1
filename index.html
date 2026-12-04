@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nurali Zhanserikuly — 3rd-year B.Sc. student in Information Technology & Cybersecurity at KBTU. Portfolio covering defensive security labs, digital forensics, systems hardening, and software engineering.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+  <title>Nurali Zhanserikuly — Cybersecurity Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to main content</a>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header id="site-header" class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-i18n-aria="homeAriaLabel" aria-label="Nurali Zhanserikuly Home">
+        <span class="brand-prompt" aria-hidden="true">~/</span><span class="brand-name" data-i18n="brandHandle">nurali</span>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher" role="group" data-i18n-aria="langGroupLabel" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false" lang="kk">ҚАЗ</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false" lang="ru">РУС</button>
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" lang="en">ENG</button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn" data-i18n-aria="themeToggleLabel" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="icon-btn mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-i18n-aria="mobileMenuOpenLabel"
+          aria-label="Open navigation menu"
+        >
+          <svg class="icon-menu-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <svg class="icon-menu-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="primary-nav" data-i18n-aria="primaryNavLabel" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#education" class="nav-link" data-i18n="navEducation">Education</a></li>
+          <li><a href="#work" class="nav-link" data-i18n="navWork">Coursework &amp; Projects</a></li>
+          <li><a href="#terminal" class="nav-link" data-i18n="navTerminal">CLI Terminal</a></li>
+          <li><a href="#sports" class="nav-link" data-i18n="navSports">Beyond Code</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Hero Section -->
+    <section id="top" class="hero-section" aria-labelledby="hero-name">
+      <div class="status-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="heroBadge">B.Sc. IT &amp; Cybersecurity · 3rd Year · KBTU</span>
+      </div>
+
+      <h1 id="hero-name" class="hero-title" data-i18n="heroName">Nurali Zhanserikuly</h1>
+      <p class="hero-role" data-i18n="heroRole">Aspiring Cybersecurity Specialist · Defensive Security, Systems Hardening &amp; Reliable Software Engineering</p>
+
+      <p class="hero-bio" data-i18n="heroBio">
+        Third-year undergraduate studying Information Technology and Cybersecurity at Kazakh-British Technical University (KBTU). Focused on blue-team investigation workflows, network traffic analysis, Linux hardening, digital forensics, and deterministic validation engineering.
+      </p>
+
+      <div class="hero-links">
+        <a href="https://github.com/Nurali-Zhanserik" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+          <span data-i18n="linkGithub">GitHub</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/nurali-zhanserikuly-902563412" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect width="4" height="12" x="2" y="9"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span data-i18n="linkLinkedin">LinkedIn</span>
+        </a>
+
+        <a href="#terminal" class="btn btn-ghost">
+          <span class="mono-accent" aria-hidden="true">&gt;_</span>
+          <span data-i18n="linkCliCta">Open CLI</span>
+        </a>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Education Timeline (FR-02) -->
+    <section id="education" class="content-section" aria-labelledby="education-heading">
+      <div class="section-header">
+        <h2 id="education-heading" class="section-title" data-i18n="educationHeading">Education</h2>
+        <p class="section-subtitle" data-i18n="educationSubtitle">Academic foundation in mathematics, computing, and information security.</p>
+      </div>
+
+      <ol id="education-timeline" class="timeline-list"></ol>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Coursework, Defensive Labs & Projects (FR-03) -->
+    <section id="work" class="content-section" aria-labelledby="work-heading">
+      <div class="section-header">
+        <h2 id="work-heading" class="section-title" data-i18n="workHeading">Coursework, Labs &amp; Projects</h2>
+        <p class="section-subtitle" data-i18n="workSubtitle">Select a category to filter or click any entry to inspect technical details.</p>
+      </div>
+
+      <div class="filter-bar" role="group" data-i18n-aria="filterGroupLabel" aria-label="Filter coursework, labs, and projects">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All (5)</button>
+        <button type="button" class="filter-btn" data-filter="coursework" aria-pressed="false" data-i18n="filterCoursework">Coursework</button>
+        <button type="button" class="filter-btn" data-filter="labs" aria-pressed="false" data-i18n="filterLabs">Defensive Labs</button>
+        <button type="button" class="filter-btn" data-filter="projects" aria-pressed="false" data-i18n="filterProjects">Projects</button>
+      </div>
+
+      <p id="filter-status" class="filter-status" aria-live="polite"></p>
+
+      <div id="work-grid" class="work-grid"></div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Interactive Browser CLI Terminal (FR-04) -->
+    <section id="terminal" class="content-section" aria-labelledby="terminal-heading">
+      <div class="section-header">
+        <h2 id="terminal-heading" class="section-title" data-i18n="terminalHeading">Interactive CLI Terminal</h2>
+        <p class="section-subtitle" data-i18n="terminalSubtitle">Query profile records directly in a sanitized browser shell. Type a command or click a chip below.</p>
+      </div>
+
+      <div class="terminal-window" role="region" data-i18n-aria="terminalWindowLabel" aria-label="Interactive portfolio terminal">
+        <div class="terminal-titlebar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-amber"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">nurali@kbtu-sec: ~ (utf-8)</span>
+          <button type="button" id="cli-clear-btn" class="terminal-clear-btn" data-i18n="cliClearBtn">Clear</button>
+        </div>
+
+        <div class="terminal-chips" role="group" data-i18n-aria="cliChipsLabel" aria-label="Quick terminal commands">
+          <button type="button" class="cli-chip" data-cmd="help">help</button>
+          <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="cli-chip" data-cmd="skills">skills</button>
+          <button type="button" class="cli-chip" data-cmd="education">education</button>
+          <button type="button" class="cli-chip" data-cmd="sports">sports</button>
+          <button type="button" class="cli-chip" data-cmd="contact">contact</button>
+          <button type="button" class="cli-chip" data-cmd="clear">clear</button>
+        </div>
+
+        <div id="cli-output" class="terminal-output" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+        <form id="cli-form" class="terminal-input-row" autocomplete="off">
+          <label for="cli-input" class="sr-only" data-i18n="cliInputLabel">Enter terminal command</label>
+          <span class="terminal-prompt" aria-hidden="true">guest@nurali:~$</span>
+          <input
+            type="text"
+            id="cli-input"
+            class="terminal-input"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            data-i18n-placeholder="cliPlaceholder"
+            placeholder="Type 'help' and press Enter..."
+          >
+          <button type="submit" class="terminal-submit-btn" data-i18n="cliRunBtn">Run</button>
+        </form>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Beyond Code / Sports Achievements (FR-05) -->
+    <section id="sports" class="content-section" aria-labelledby="sports-heading">
+      <div class="section-header">
+        <h2 id="sports-heading" class="section-title" data-i18n="sportsHeading">Beyond Code</h2>
+        <p class="section-subtitle" data-i18n="sportsSubtitle">Competitive team athletics and endurance conditioning outside the terminal.</p>
+      </div>
+
+      <div id="sports-grid" class="sports-grid"></div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Contact Section (FR-06) -->
+    <section id="contact" class="content-section" aria-labelledby="contact-heading">
+      <div class="section-header">
+        <h2 id="contact-heading" class="section-title" data-i18n="contactHeading">Contact</h2>
+        <p class="section-subtitle" data-i18n="contactSubtitle">Reach out regarding cybersecurity internships, SOC analyst roles, or technical collaboration.</p>
+      </div>
+
+      <div class="contact-layout">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="contact-name" class="form-label" data-i18n="formNameLabel">Your Name</label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              class="form-input"
+              required
+              maxlength="100"
+              aria-describedby="error-name"
+              data-i18n-placeholder="formNamePlaceholder"
+              placeholder="e.g. Aigerim Sadykova"
+            >
+            <p id="error-name" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email" class="form-label" data-i18n="formEmailLabel">Your Email</label>
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              class="form-input"
+              required
+              maxlength="120"
+              aria-describedby="error-email"
+              data-i18n-placeholder="formEmailPlaceholder"
+              placeholder="name@organization.com"
+            >
+            <p id="error-email" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message" class="form-label" data-i18n="formMessageLabel">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              class="form-textarea"
+              rows="4"
+              required
+              maxlength="1500"
+              aria-describedby="error-message"
+              data-i18n-placeholder="formMessagePlaceholder"
+              placeholder="Share details about an internship opportunity, security project, or collaboration..."
+            ></textarea>
+            <p id="error-message" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="formSubmitBtn">Compose Email Draft</button>
+            <button type="button" id="copy-inquiry-btn" class="btn btn-secondary" data-i18n="formCopyBtn">Copy Formatted Message</button>
+          </div>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <aside class="contact-aside">
+          <div class="aside-card">
+            <h3 class="aside-title" data-i18n="directChannelsTitle">Verified Public Profiles</h3>
+            <p class="aside-text" data-i18n="directChannelsDesc">
+              This static deployment avoids third-party form relays and external tracking endpoints. You can compose a local mailto draft or connect directly via verified public channels:
+            </p>
+            <ul class="channel-list">
+              <li>
+                <a href="https://github.com/Nurali-Zhanserik" class="channel-link" target="_blank" rel="noopener noreferrer">
+                  <span class="channel-label">GitHub</span>
+                  <span class="channel-handle">github.com/Nurali-Zhanserik</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/nurali-zhanserikuly-902563412" class="channel-link" target="_blank" rel="noopener noreferrer">
+                  <span class="channel-label">LinkedIn</span>
+                  <span class="channel-handle">in/nurali-zhanserikuly-902563412</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Privacy Notice & Footer (FR-08) -->
+  <footer id="site-footer" class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="privacy-box">
+        <h2 class="privacy-title" data-i18n="privacyHeading">Privacy &amp; Security Notice</h2>
+        <p class="privacy-text" data-i18n="privacyBody">
+          This is a 100% static website hosted over HTTPS. It uses zero tracking cookies, zero third-party analytics, and zero backend authentication. Only your selected theme and language (kk/ru/en) are stored locally in browser localStorage. Sensitive personal records (student ID, phone number, home address, and academic grades) are intentionally excluded.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-copy" data-i18n="footerCopy">© 2026 Nurali Zhanserikuly · Static HTML5 / CSS3 / Vanilla JS · UTF-8</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Detail Modal (FR-03, NFR-02) -->
+  <div id="detail-modal" class="modal-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-summary"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <div class="modal-meta-row">
+          <span id="modal-category" class="badge badge-category"></span>
+          <span id="modal-status-badge" class="badge badge-upcoming" hidden></span>
+        </div>
+        <button type="button" id="modal-close-btn" class="icon-btn modal-close" data-i18n-aria="modalCloseLabel" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-summary" class="modal-summary"></p>
+
+      <div class="modal-section">
+        <h4 class="modal-section-heading" data-i18n="modalScopeHeading">Technical Scope &amp; Outcomes</h4>
+        <ul id="modal-highlights" class="modal-list"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4 class="modal-section-heading" data-i18n="modalToolsHeading">Tools, Protocols &amp; Concepts</h4>
+        <div id="modal-tags" class="tag-list"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="modal-close-footer-btn" class="btn btn-secondary" data-i18n="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cli.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
