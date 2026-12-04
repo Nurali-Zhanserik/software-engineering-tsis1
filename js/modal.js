@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Accessible Detail Modal with Focus Trapping — FR-03 & NFR-02
+   Accessible Detail Modal with Focus Trapping & Locale Sync — FR-03 & NFR-02
    ========================================================================== */
 (function (global) {
   "use strict";
@@ -22,6 +22,7 @@
 
     let activeItem = null;
     let savedTriggerEl = null;
+    let savedTriggerId = null;
 
     function t(key) {
       return global.PortfolioI18N.t(key, getLang());
@@ -48,10 +49,26 @@
         });
     }
 
-    function populate(item) {
+    function resolveItem(itemOrId) {
+      if (!itemOrId) {
+        return null;
+      }
+      const targetId = typeof itemOrId === "string" ? itemOrId : itemOrId.id;
+      const items =
+        (global.PortfolioData && global.PortfolioData.WORK_ITEMS) || [];
+      const matched = items.find(function (entry) {
+        return entry.id === targetId;
+      });
+      return matched || (typeof itemOrId === "object" ? itemOrId : null);
+    }
+
+    function populate(itemOrId) {
+      const item = resolveItem(itemOrId);
       if (!item) {
         return;
       }
+      activeItem = item;
+
       const lang = getLang();
       const categoryLabels = t("categoryLabels") || {};
 
@@ -65,13 +82,16 @@
         statusBadgeEl.hidden = true;
       }
 
-      titleEl.textContent = item.title[lang] || item.title.en;
-      summaryEl.textContent = item.summary[lang] || item.summary.en;
+      titleEl.textContent =
+        (item.title && (item.title[lang] || item.title.en)) || "";
+      summaryEl.textContent =
+        (item.summary && (item.summary[lang] || item.summary.en)) || "";
 
       while (highlightsEl.firstChild) {
         highlightsEl.removeChild(highlightsEl.firstChild);
       }
-      const list = item.highlights[lang] || item.highlights.en || [];
+      const list =
+        (item.highlights && (item.highlights[lang] || item.highlights.en)) || [];
       list.forEach(function (point) {
         const li = document.createElement("li");
         li.textContent = point;
@@ -90,15 +110,20 @@
     }
 
     function open(item, triggerEl) {
-      activeItem = item;
-      const candidateTrigger =
+      const resolved = resolveItem(item);
+      if (!resolved) {
+        return;
+      }
+
+      activeItem = resolved;
+      savedTriggerId = resolved.id || null;
+      savedTriggerEl =
         triggerEl ||
         (document.activeElement && document.activeElement !== document.body
           ? document.activeElement
           : null);
-      savedTriggerEl = candidateTrigger;
 
-      populate(item);
+      populate(resolved);
 
       backdropEl.hidden = false;
       document.body.classList.add("modal-open");
@@ -121,8 +146,18 @@
       setBackgroundHidden(false);
       activeItem = null;
 
-      const returnTarget = savedTriggerEl;
+      let returnTarget = savedTriggerEl;
+      if (
+        (!returnTarget || !document.contains(returnTarget)) &&
+        savedTriggerId
+      ) {
+        returnTarget = document.querySelector(
+          '.card-inspect-btn[data-item-id="' + savedTriggerId + '"]'
+        );
+      }
+
       savedTriggerEl = null;
+      savedTriggerId = null;
 
       if (
         returnTarget &&

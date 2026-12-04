@@ -4,9 +4,14 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_LANG_KEY = "nurali_portfolio_lang";
-  const STORAGE_THEME_KEY = "nurali_portfolio_theme";
+  const STORAGE_LANG_KEY = "preferred_lang";
+  const STORAGE_THEME_KEY = "preferred_theme";
   const DESKTOP_BREAKPOINT = 860;
+
+  const memoryStorage = {
+    preferred_lang: null,
+    preferred_theme: null
+  };
 
   let currentLang = "en";
   let currentTheme = "dark";
@@ -33,17 +38,25 @@
 
   function safeStorageGet(key) {
     try {
-      return window.localStorage.getItem(key);
+      const value = window.localStorage.getItem(key);
+      if (value !== null) {
+        memoryStorage[key] = value;
+        return value;
+      }
     } catch (_err) {
-      return null;
+      /* Storage blocked by browser policy; fall back to in-memory state */
     }
+    return Object.prototype.hasOwnProperty.call(memoryStorage, key)
+      ? memoryStorage[key]
+      : null;
   }
 
   function safeStorageSet(key, value) {
+    memoryStorage[key] = value;
     try {
       window.localStorage.setItem(key, value);
     } catch (_err) {
-      /* Ignore storage quota or private-mode restrictions */
+      /* Storage blocked or quota exceeded; retain in-memory state */
     }
   }
 
@@ -352,6 +365,7 @@
       const inspectBtn = document.createElement("button");
       inspectBtn.type = "button";
       inspectBtn.className = "card-inspect-btn";
+      inspectBtn.setAttribute("data-item-id", item.id);
       inspectBtn.textContent = t("inspectBtn");
       inspectBtn.addEventListener("click", function () {
         if (modalController) {
