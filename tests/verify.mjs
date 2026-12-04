@@ -92,11 +92,16 @@ runCheck("1a. index.html declares UTF-8 charset", () => {
 });
 
 runCheck("1b. index.html includes a Content-Security-Policy meta tag", () => {
-  const cspMatch = indexHtml.match(
-    /<meta\s+http-equiv=["']Content-Security-Policy["']\s+content=["']([^"']+)["']\s*\/?>/i
+  const metaTags = indexHtml.match(/<meta\b[^>]*>/gi) || [];
+  const cspTag = metaTags.find((tag) =>
+    /http-equiv\s*=\s*["']Content-Security-Policy["']/i.test(tag)
   );
-  assert.ok(cspMatch, "Missing <meta http-equiv=\"Content-Security-Policy\"> tag");
-  const policy = cspMatch[1];
+  assert.ok(cspTag, 'Missing <meta http-equiv="Content-Security-Policy"> tag');
+
+  const contentMatch = cspTag.match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i);
+  assert.ok(contentMatch, "Content-Security-Policy meta tag is missing a valid content attribute");
+
+  const policy = contentMatch[2];
   assert.ok(policy.includes("default-src 'self'"), "CSP must restrict default-src to 'self'");
   assert.ok(policy.includes("script-src 'self'"), "CSP must restrict script-src to 'self'");
   assert.ok(policy.includes("object-src 'none'"), "CSP must disable object-src");
